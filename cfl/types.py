@@ -540,12 +540,19 @@ class TeamStats(TypedDict, total=False):
 class BasePlayerStats(TypedDict, total=False):
     """Base class for all player statistical data"""
 
+    completionPct: float | None
+    efficiencyRating: float | None
     fieldGoalsMissedReturns: int | None
     fieldGoalsMissedReturnsYards: int | None
     fumbles: int | None
     fumblesForced: int | None
+    fumblesLost: int | None
     fumblesRecoveries: int | None
     fumblesRecoveriesOwn: int | None
+    fumblesRecoveriesOwnYards: int | None
+    gamesPlayed: int | None
+    gamesPlayedGenius: int | None
+    interceptions: int | None
     kickoffs: int | None
     kickoffsInsideEndZone: int | None
     kickoffsInsideTwenty: int | None
@@ -557,20 +564,36 @@ class BasePlayerStats(TypedDict, total=False):
     kickoffsYards: int | None
     kickoffsYardsAverage: int | None
     kickoffsYardsLongest: int | None
+    kneels: int | None
+    kneelsYards: int | None
+    losses: int | None
+    lossesOther: int | None
+    lossesYards: int | None
     passesAttempted: int | None
+    passesAttemptedYardsAverage: float | None
     passesDefended: int | None
     passesIntercepted: int | None
+    passesInterceptedPercentage: float | None
     passesRating: float | None
+    passesSacked: int | None
+    passesSackedFirstDown: int | None
+    passesSackedLostYards: int | None
+    passesSackedSecondDown: int | None
+    passesSackedThirdDown: int | None
     passesSucceeded: int | None
     passesSucceededPercentage: float | None
+    passesSucceededThirtyPlusYards: int | None
     passesSucceededYards: int | None
+    passesSucceededYardsAverage: float | None
     passesSucceededYardsLongest: int | None
     passesTargetedAt: int | None
     penaltiesChargedDefense: int | None
     penaltiesChargedOffense: int | None
+    points: int | None
     pointsScored: int | None
     pointsScoredFirstQuarter: int | None
     pointsScoredFourthQuarter: int | None
+    pointsScoredSecondQuarter: int | None
     pointsScoredThirdQuarter: int | None
     puntingInsideTen: int | None
     puntingInsideTwenty: int | None
@@ -579,14 +602,20 @@ class BasePlayerStats(TypedDict, total=False):
     puntingReturnsYardsLongest: int | None
     puntingYards: int | None
     puntingYardsGrossAverage: float | None
+    puntingYardsLongest: int | None
     puntingYardsNet: int | float | None
+    puntingYardsNetAverage: float | None
     punts: int | None
     puntsReturns: int | None
     receptions: int | None
     receptionsYards: int | None
+    receptionsYardsAverage: float | None
     receptionsYardsLongest: int | None
     rushes: int | None
+    rushesTenPlusYards: int | None
+    rushesTwentyPlusYards: int | None
     rushingYards: int | None
+    rushingYardsAverage: float | None
     rushingYardsLongest: int | None
     sacks: int | None
     singles: int | None
@@ -596,12 +625,19 @@ class BasePlayerStats(TypedDict, total=False):
     tacklesForLoss: int | None
     tacklesSolo: int | None
     tacklesSpecialTeam: int | None
+    tdIntRatio: float | None
+    touchdowns: int | None
+    touchdownsInterceptionsReturns: int | None
     touchdownsPasses: int | None
+    touchdownsPassesYardsLongest: int | None
     touchdownsReceptions: int | None
     touchdownsReceptionsYardsLongest: int | None
     touchdownsRushing: int | None
     touchdownsRushingYardsLongest: int | None
+    twoPointPassAttempted: int | None
+    twoPointPassSucceeded: int | None
     yardsAfterCatch: int | None
+    yardsPerAttempt: float | None
 
 
 class SeasonPlayerStats(BasePlayerStats):
@@ -646,15 +682,15 @@ class PlayerStats(TypedDict, total=False):
     ID: Required[int]
     seasons: list[SeasonPlayerStats]
     fixtures: list[FixturePlayerStatsWrapper]
-    last_game_id: int
     player_id: Required[int]
     photo_url: str
-    rosterplayer_id: int
     firstname: str
     lastname: str
     team_id: int | None
     team: str | None
     position: str | None
+    # Not sent by get_player_pims
+    rosterplayer_id: int
     metadata: Metadata
 
 

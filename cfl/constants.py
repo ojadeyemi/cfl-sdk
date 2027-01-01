@@ -28,15 +28,14 @@ ROSTER_PLAYER_STATES_ENDPOINT = "/rosterplayers/states"
 COLLEGES_ENDPOINT = "/colleges"
 COLLEGE_ENDPOINT = "/colleges/{college_id}"
 LEDGER_ENDPOINT = "/ledger/{year}"
-TEAM_STATS_ENDPOINT = "/stats/teamrecords"
-TEAM_STAT_ENDPOINT = "/stats/teamrecords/{team_stats_id}"
 PLAYER_STATS_ENDPOINT = "/stats/playerrecords"
 PLAYER_STAT_ENDPOINT = "/stats/playerrecords/{player_stats_id}"
-PLAYER_PIMS_ENDPOINT = "/stats/playerrecords/pims_player/{player_id}"
 STANDINGS_ENDPOINT = "/standings/{year}"
 
 # API Endpoints (relative to STATS_API_URL)
 LEADERS_ENDPOINT = "/stats/leaders/{year}"
+TEAM_STATS_ENDPOINT = "/stats/teams"
+PLAYER_PIMS_ENDPOINT = "/players/{player_id}/stats"
 
 # Request Configuration
 DEFAULT_TIMEOUT = 30

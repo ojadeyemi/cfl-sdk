@@ -42,7 +42,6 @@ from .constants import (
     STATS_API_URL,
     TEAM_ENDPOINT,
     TEAM_ROSTER_ENDPOINT,
-    TEAM_STAT_ENDPOINT,
     TEAM_STATS_ENDPOINT,
     TEAMS_ENDPOINT,
     VENUE_ENDPOINT,
@@ -241,7 +240,8 @@ class CFLClient:
         """Send a GET request to the CFL stats API (``STATS_API_URL``).
 
         This is a separate service from the main API with its own response
-        shapes; only the league-leaders endpoint currently uses it.
+        shapes. League leaders, team records and player
+        records by player ID come from it.
 
         Args:
             endpoint: Endpoint path relative to ``STATS_API_URL``
@@ -663,43 +663,40 @@ class CFLClient:
         results = self._get(endpoint)
         return cast(College, results)
 
-    def get_team_stats(
-        self,
-        season_id: int | None = None,
-    ) -> list[TeamStats]:
+    def get_team_stats(self, season: int | None = None) -> list[TeamStats]:
         """Get team statistics.
 
         Args:
-            season_id: Optional season filter
+            season: Season year (e.g. 2026); every season when omitted
 
         Returns:
-            List of team statistics
+            List of team statistics. ``seasons`` is empty for every team when
+            the season has no records
         """
-        params = {}
-        if season_id:
-            params["season_id"] = season_id
-
-        results = self._get(TEAM_STATS_ENDPOINT, params=params)
+        params = {"season": season} if season is not None else None
+        results = self._get_stats_api(TEAM_STATS_ENDPOINT, params=params)
         return cast(list[TeamStats], results)
 
     def get_team_stat(
-        self, team_stats_id: int, season_id: int | None = None
+        self, team_stats_id: int, season: int | None = None
     ) -> TeamStats:
         """Get team stats by ID.
 
         Args:
-            team_stats_id: Team stats ID
+            team_stats_id: Team stats ID (the record's ``ID``, not ``team_id``)
+            season: Season year (e.g. 2026); every season when omitted
 
         Returns:
             Team statistics
-        """
-        endpoint = TEAM_STAT_ENDPOINT.format(team_stats_id=team_stats_id)
-        params = {}
-        if season_id:
-            params["season_id"] = season_id
 
-        results = self._get(endpoint, params=params)
-        return cast(TeamStats, results)
+        Raises:
+            CFLAPINotFoundError: If no team has that ID
+        """
+        for team in self.get_team_stats(season):
+            if team["ID"] == team_stats_id:
+                return team
+
+        raise CFLAPINotFoundError(f"Team stats {team_stats_id} not found")
 
     def get_player_stats(
         self,
@@ -747,10 +744,14 @@ class CFLClient:
             player_id: Player ID
 
         Returns:
-            Player statistics with photo URL
+            Player statistics for every season, with photo URL. A player with
+            no stats yet has empty ``seasons`` and ``fixtures``
+
+        Raises:
+            CFLAPINotFoundError: If the player does not exist
         """
         endpoint = PLAYER_PIMS_ENDPOINT.format(player_id=player_id)
-        results = self._get(endpoint)
+        results = self._get_stats_api(endpoint)
 
         if results:
             results["photo_url"] = (
