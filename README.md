@@ -191,7 +191,7 @@ transactions = client.get_ledger(year=2026)
 team_stats = client.get_team_stats()
 
 # Get team stats for a season
-team_stats = client.get_team_stats(season_id=75)  # 2026 season
+team_stats = client.get_team_stats(season=2026)
 
 # Get specific team stats
 team_stat = client.get_team_stat(team_stats_id=122345)

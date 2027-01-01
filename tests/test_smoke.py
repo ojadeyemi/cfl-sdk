@@ -39,7 +39,7 @@ CASES = {
     "get_ledger": (lambda c: c.get_ledger(SEASON), _list),
     "get_colleges": (lambda c: c.get_colleges(limit=5), _list),
     "get_college": (lambda c: c.get_college(295), _dict),
-    "get_team_stats": (lambda c: c.get_team_stats(season_id=SEASON_ID), _list),
+    "get_team_stats": (lambda c: c.get_team_stats(season=SEASON), _list),
     "get_player_stats": (
         lambda c: c.get_player_stats(season_id=SEASON_ID, limit=5),
         _list,
